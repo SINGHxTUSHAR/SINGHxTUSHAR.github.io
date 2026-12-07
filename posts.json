@@ -1,5 +1,14 @@
 [
   {
+    "id": "test-article",
+    "date": "Testing-01",
+    "title": "Test Article",
+    "summary": "testing this add article feature",
+    "content": [
+      "Yoo, TUSHAR SINGH here testing this feature !!!!"
+    ]
+  },
+  {
     "id": "webmethods-ams-support",
     "date": "Enterprise Integration",
     "title": "Troubleshooting webMethods Integration Server in Production (AMS)",
