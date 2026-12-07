@@ -22,7 +22,7 @@
   <main class="container section" style="border-top: none; max-width: 760px;">
     <div class="section-header">
       <h2>Add New Technical Article</h2>
-      <p>Owner-only editor. Publishes a <code>.txt</code> file to <code>posts/</code> and updates <code>posts.json</code> in <code>SINGHxTUSHAR.github.io</code>.</p>
+      <p>Owner-only editor. Publishes a <code>.txt</code> file to <code>technical-blogs/</code> and updates <code>posts.json</code> in <code>SINGHxTUSHAR.github.io</code>.</p>
     </div>
 
     <div class="card contact-card" id="auth-card">
@@ -149,9 +149,9 @@
           'Content-Type': 'application/json'
         };
 
-        // 1. Save .txt file in posts/
+        // 1. Save .txt file in technical-blogs/
         const txtBody = `${title}\nCategory: ${category}\nSummary: ${summary}\n\n${rawContent}\n`;
-        const txtRes = await fetch(`https://api.github.com/repos/${REPO}/contents/posts/${slug}.txt`, {
+        const txtRes = await fetch(`https://api.github.com/repos/${REPO}/contents/technical-blogs/${slug}.txt`, {
           method: 'PUT',
           headers,
           body: JSON.stringify({
@@ -185,7 +185,7 @@
         if (!jsonPut.ok) throw new Error('Failed to update posts.json.');
 
         publishStatus.style.color = '#16a34a';
-        publishStatus.textContent = 'Published! Saved as posts/' + slug + '.txt and added to blog.';
+        publishStatus.textContent = 'Published! Saved as technical-blogs/' + slug + '.txt and added to blog.';
         articleForm.reset();
       } catch (err) {
         publishStatus.style.color = '#dc2626';
