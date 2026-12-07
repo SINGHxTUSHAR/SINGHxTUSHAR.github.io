@@ -22,6 +22,7 @@
         <a href="#projects">Projects</a>
         <a href="#skills">Tech Stack</a>
         <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
         <button id="theme-toggle" class="theme-btn" aria-label="Toggle color theme" title="Toggle theme">☀️</button>
       </nav>
     </div>
@@ -39,6 +40,9 @@
           <p class="hero-subtitle">
             Software Engineer (Java FSD) &amp; Integration Engineer (WebMethods, Software AG, APIs) at HCLTech,
             with a passion for Machine Learning, Computer Vision, and Full-Stack Development.
+          </p>
+          <p class="hero-email">
+            Email: <a href="mailto:tusharsinghrawat.delhi@gmail.com">tusharsinghrawat.delhi@gmail.com</a>
           </p>
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -260,6 +264,35 @@
       <div class="grid blog-grid" id="blog-list">
         <!-- Populated by script.js -->
       </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section container">
+      <div class="section-header">
+        <h2>Get in Touch</h2>
+        <p>Have a question, opportunity, or collaboration in mind? Email me directly at <a href="mailto:tusharsinghrawat.delhi@gmail.com">tusharsinghrawat.delhi@gmail.com</a> or send a message below.</p>
+      </div>
+      <form class="contact-form card" action="https://formsubmit.co/tusharsinghrawat.delhi@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New message from your Portfolio Website" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="form-row">
+          <div class="form-group">
+            <label for="visitor-email">Your Email</label>
+            <input type="email" id="visitor-email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="visitor-phone">Contact Number</label>
+            <input type="tel" id="visitor-phone" name="phone" placeholder="+91 98765 43210" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="visitor-query">Your Query</label>
+          <textarea id="visitor-query" name="message" rows="4" placeholder="Write your message or query here..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </div>
+      </form>
     </section>
   </main>
 
