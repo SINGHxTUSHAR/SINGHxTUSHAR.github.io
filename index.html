@@ -275,9 +275,9 @@
           <span>Direct Email:</span>
           <a href="https://mail.google.com/mail/?view=cm&fs=1&to=tusharsinghrawat.delhi@gmail.com" target="_blank" rel="noopener noreferrer">tusharsinghrawat.delhi@gmail.com</a>
         </div>
-        <form class="contact-form" action="https://formsubmit.co/tusharsinghrawat.delhi@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New message from your Portfolio Website" />
-          <input type="hidden" name="_captcha" value="false" />
+        <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="75e81cbe-9a6e-4dd5-a51b-6b567190940a" />
+          <input type="hidden" name="subject" value="New message from your Portfolio Website" />
           <div class="form-row">
             <div class="form-group">
               <label for="visitor-email">Your Email</label>
@@ -292,8 +292,9 @@
             <label for="visitor-query">Your Query</label>
             <textarea id="visitor-query" name="message" rows="4" placeholder="Write your message or query here..." required></textarea>
           </div>
-          <div>
-            <button type="submit" class="btn btn-primary send-btn">Send Message</button>
+          <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <button type="submit" class="btn btn-primary send-btn" id="send-btn">Send Message</button>
+            <span id="form-status" style="font-size: 0.9rem; font-weight: 500;"></span>
           </div>
         </form>
       </div>

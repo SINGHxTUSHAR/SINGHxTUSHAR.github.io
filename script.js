@@ -88,14 +88,38 @@ themeBtn.addEventListener('click', () => {
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-const copyBtn = document.getElementById('copy-email-btn');
-if (copyBtn) {
-  copyBtn.addEventListener('click', () => {
-    navigator.clipboard.writeText('tusharsinghrawat.delhi@gmail.com');
-    copyBtn.textContent = 'Copied!';
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy';
-    }, 1800);
+const contactForm = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+const sendBtn = document.getElementById('send-btn');
+
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Sending...';
+    formStatus.textContent = '';
+
+    try {
+      const res = await fetch(contactForm.action, {
+        method: 'POST',
+        body: new FormData(contactForm)
+      });
+      const data = await res.json();
+      if (data.success) {
+        formStatus.style.color = '#16a34a';
+        formStatus.textContent = 'Message sent! Thank you for reaching out.';
+        contactForm.reset();
+      } else {
+        formStatus.style.color = '#dc2626';
+        formStatus.textContent = data.message || 'Something went wrong. Please try again.';
+      }
+    } catch {
+      formStatus.style.color = '#dc2626';
+      formStatus.textContent = 'Network error. Please try emailing directly.';
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Send Message';
+    }
   });
 }
 
