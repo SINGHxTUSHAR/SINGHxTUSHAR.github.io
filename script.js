@@ -1,5 +1,25 @@
 const blogPosts = [
   {
+    id: 'webmethods-ams-support',
+    date: 'Enterprise Integration',
+    title: 'Troubleshooting webMethods Integration Server in Production (AMS)',
+    summary: 'Practical approaches to diagnosing failed integration flows, API timeouts, and adapter issues in webMethods AMS support.',
+    content: [
+      'In Application Management & Support (AMS) for enterprise integrations, fast root-cause analysis keeps business-critical pipelines running.',
+      'Checking Integration Server logs, MWS (My webMethods Server) monitoring dashboards, and payload validation rules helps isolate whether an issue stems from an upstream schema change, an expired certificate, or a downstream API timeout.'
+    ]
+  },
+  {
+    id: 'software-ag-api-design',
+    date: 'Integration Engineering',
+    title: 'Building Reliable REST & SOAP Integrations with Software AG webMethods',
+    summary: 'Key patterns for retry handling, schema validation, and clean error logging across enterprise APIs.',
+    content: [
+      'Enterprise systems rely on predictable contracts between services. Using Software AG webMethods, separating transport error handling from business-logic exceptions makes integrations far easier to support and scale.',
+      'Clear correlation IDs, structured audit logging, and idempotent retry mechanisms ensure transient network blips never turn into silent data loss.'
+    ]
+  },
+  {
     id: 'llama3-groq-doc-qa',
     date: 'AI Engineering',
     title: 'Building Fast Document QA with Llama 3 & GROQ',
