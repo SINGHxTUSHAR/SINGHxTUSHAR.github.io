@@ -41,9 +41,11 @@
             Software Engineer (Java FSD) &amp; Integration Engineer (WebMethods, Software AG, APIs) at HCLTech,
             with a passion for Machine Learning, Computer Vision, and Full-Stack Development.
           </p>
-          <p class="hero-email">
-            Email: <a href="mailto:tusharsinghrawat.delhi@gmail.com">tusharsinghrawat.delhi@gmail.com</a>
-          </p>
+          <div class="hero-email-pill">
+            <span class="email-label">✉</span>
+            <a href="mailto:tusharsinghrawat.delhi@gmail.com" id="email-text">tusharsinghrawat.delhi@gmail.com</a>
+            <button type="button" class="copy-btn" id="copy-email-btn" title="Copy email">Copy</button>
+          </div>
           <div class="hero-actions">
             <a href="#projects" class="btn btn-primary">View Projects</a>
             <a href="https://drive.google.com/uc?export=download&id=1t3oElyT5cmL5MY4iH_VCaZY0-eH6dwLH" class="btn btn-secondary">Download Resume ↓</a>
@@ -270,29 +272,50 @@
     <section id="contact" class="section container">
       <div class="section-header">
         <h2>Get in Touch</h2>
-        <p>Have a question, opportunity, or collaboration in mind? Email me directly at <a href="mailto:tusharsinghrawat.delhi@gmail.com">tusharsinghrawat.delhi@gmail.com</a> or send a message below.</p>
+        <p>Have an opportunity, project, or question? Reach out directly.</p>
       </div>
-      <form class="contact-form card" action="https://formsubmit.co/tusharsinghrawat.delhi@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New message from your Portfolio Website" />
-        <input type="hidden" name="_captcha" value="false" />
-        <div class="form-row">
-          <div class="form-group">
-            <label for="visitor-email">Your Email</label>
-            <input type="email" id="visitor-email" name="email" placeholder="you@example.com" required />
+      <div class="contact-shell">
+        <div class="contact-info">
+          <span class="contact-kicker">Direct Connect</span>
+          <h3>Let's build something impactful.</h3>
+          <p>
+            Whether it's enterprise integrations, AI/ML pipelines, or full-stack engineering, drop a message and it lands straight in my inbox.
+          </p>
+          <div class="contact-meta-list">
+            <a href="mailto:tusharsinghrawat.delhi@gmail.com" class="contact-meta-item">
+              <span>✉</span>
+              <span>tusharsinghrawat.delhi@gmail.com</span>
+            </a>
+            <div class="contact-meta-item">
+              <span>📍</span>
+              <span>Noida / New Delhi, India</span>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/singhxtushar/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href="https://github.com/SINGHxTUSHAR" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+        <form class="contact-form-panel" action="https://formsubmit.co/tusharsinghrawat.delhi@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New message from your Portfolio Website" />
+          <input type="hidden" name="_captcha" value="false" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="visitor-email">Your Email</label>
+              <input type="email" id="visitor-email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="visitor-phone">Contact Number</label>
+              <input type="tel" id="visitor-phone" name="phone" placeholder="+91 98765 43210" required />
+            </div>
           </div>
           <div class="form-group">
-            <label for="visitor-phone">Contact Number</label>
-            <input type="tel" id="visitor-phone" name="phone" placeholder="+91 98765 43210" required />
+            <label for="visitor-query">Your Query</label>
+            <textarea id="visitor-query" name="message" rows="4" placeholder="Tell me about your project, role, or question..." required></textarea>
           </div>
-        </div>
-        <div class="form-group">
-          <label for="visitor-query">Your Query</label>
-          <textarea id="visitor-query" name="message" rows="4" placeholder="Write your message or query here..." required></textarea>
-        </div>
-        <div>
-          <button type="submit" class="btn btn-primary">Send Message</button>
-        </div>
-      </form>
+          <button type="submit" class="btn btn-primary submit-btn">Send Message →</button>
+        </form>
+      </div>
     </section>
   </main>
 
