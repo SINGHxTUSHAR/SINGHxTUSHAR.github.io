@@ -143,4 +143,19 @@ if (contactForm) {
   });
 }
 
-renderPosts();
+async function loadPosts() {
+  try {
+    const res = await fetch('posts.json');
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length) {
+        blogPosts.splice(0, blogPosts.length, ...data);
+      }
+    }
+  } catch {
+    // Fallback to built-in blogPosts
+  }
+  renderPosts();
+}
+
+loadPosts();

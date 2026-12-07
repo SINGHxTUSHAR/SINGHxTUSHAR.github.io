@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add New Article — Tushar Singh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">SINGHx<span>TUSHAR</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#blog">← Back to Blog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section" style="border-top: none; max-width: 760px;">
+    <div class="section-header">
+      <h2>Add New Technical Article</h2>
+      <p>Owner-only editor. Publishes a <code>.txt</code> file to <code>posts/</code> and updates <code>posts.json</code> in <code>SINGHxTUSHAR.github.io</code>.</p>
+    </div>
+
+    <div class="card contact-card" id="auth-card">
+      <div class="contact-email-banner">
+        <span>Owner Authentication</span>
+      </div>
+      <form id="auth-form" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="owner-email">Owner Email</label>
+            <input type="email" id="owner-email" placeholder="tusharsinghrawat.delhi@gmail.com" required />
+          </div>
+          <div class="form-group">
+            <label for="owner-token">GitHub Personal Access Token (PAT)</label>
+            <input type="password" id="owner-token" placeholder="ghp_... or github_pat_..." required />
+          </div>
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary send-btn">Unlock Editor</button>
+        </div>
+        <span id="auth-status" style="font-size: 0.9rem; font-weight: 500;"></span>
+      </form>
+    </div>
+
+    <div class="card contact-card" id="editor-card" style="display: none;">
+      <div class="contact-email-banner">
+        <span>Authenticated: tusharsinghrawat.delhi@gmail.com</span>
+      </div>
+      <form id="article-form" class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="art-title">Article Title</label>
+            <input type="text" id="art-title" placeholder="e.g. Debugging webMethods TN" required />
+          </div>
+          <div class="form-group">
+            <label for="art-category">Category</label>
+            <input type="text" id="art-category" placeholder="Enterprise Integration" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="art-summary">Short Summary</label>
+          <input type="text" id="art-summary" placeholder="One-sentence overview shown on the blog card" required />
+        </div>
+        <div class="form-group">
+          <label for="art-content">Article Content (saved as .txt)</label>
+          <textarea id="art-content" rows="8" placeholder="Write your article paragraphs here (separate paragraphs with a blank line)..." required></textarea>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-primary send-btn" id="publish-btn">Publish Article</button>
+          <button type="button" class="btn btn-secondary" id="logout-btn">Lock</button>
+          <span id="publish-status" style="font-size: 0.9rem; font-weight: 500;"></span>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script>
+    const OWNER_EMAIL = 'tusharsinghrawat.delhi@gmail.com';
+    const REPO = 'SINGHxTUSHAR/SINGHxTUSHAR.github.io';
+
+    const authCard = document.getElementById('auth-card');
+    const editorCard = document.getElementById('editor-card');
+    const authForm = document.getElementById('auth-form');
+    const authStatus = document.getElementById('auth-status');
+    const articleForm = document.getElementById('article-form');
+    const publishBtn = document.getElementById('publish-btn');
+    const publishStatus = document.getElementById('publish-status');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    function showEditor() {
+      authCard.style.display = 'none';
+      editorCard.style.display = 'flex';
+    }
+
+    if (localStorage.getItem('gh_pat') && localStorage.getItem('gh_owner') === OWNER_EMAIL) {
+      showEditor();
+    }
+
+    authForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('owner-email').value.trim().toLowerCase();
+      const token = document.getElementById('owner-token').value.trim();
+      if (email !== OWNER_EMAIL) {
+        authStatus.style.color = '#dc2626';
+        authStatus.textContent = 'Unauthorized email address.';
+        return;
+      }
+      localStorage.setItem('gh_owner', email);
+      localStorage.setItem('gh_pat', token);
+      showEditor();
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('gh_pat');
+      localStorage.removeItem('gh_owner');
+      editorCard.style.display = 'none';
+      authCard.style.display = 'flex';
+    });
+
+    function toBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    articleForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const token = localStorage.getItem('gh_pat');
+      if (!token) return;
+
+      const title = document.getElementById('art-title').value.trim();
+      const category = document.getElementById('art-category').value.trim();
+      const summary = document.getElementById('art-summary').value.trim();
+      const rawContent = document.getElementById('art-content').value.trim();
+      const paragraphs = rawContent.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'article-' + Date.now();
+
+      publishBtn.disabled = true;
+      publishBtn.textContent = 'Publishing...';
+      publishStatus.textContent = '';
+
+      try {
+        const headers = {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // 1. Save .txt file in posts/
+        const txtBody = `${title}\nCategory: ${category}\nSummary: ${summary}\n\n${rawContent}\n`;
+        const txtRes = await fetch(`https://api.github.com/repos/${REPO}/contents/posts/${slug}.txt`, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: `Add article: ${title}`,
+            content: toBase64(txtBody)
+          })
+        });
+        if (!txtRes.ok) throw new Error('Failed to save .txt file (check token permissions).');
+
+        // 2. Fetch and update posts.json
+        const jsonGet = await fetch(`https://api.github.com/repos/${REPO}/contents/posts.json`, { headers });
+        let posts = [];
+        let sha = undefined;
+        if (jsonGet.ok) {
+          const jsonData = await jsonGet.json();
+          sha = jsonData.sha;
+          posts = JSON.parse(decodeURIComponent(escape(atob(jsonData.content.replace(/\n/g, '')))));
+        }
+
+        posts.unshift({ id: slug, date: category, title, summary, content: paragraphs });
+
+        const jsonPut = await fetch(`https://api.github.com/repos/${REPO}/contents/posts.json`, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: `Update posts.json with ${title}`,
+            content: toBase64(JSON.stringify(posts, null, 2)),
+            sha
+          })
+        });
+        if (!jsonPut.ok) throw new Error('Failed to update posts.json.');
+
+        publishStatus.style.color = '#16a34a';
+        publishStatus.textContent = 'Published! Saved as posts/' + slug + '.txt and added to blog.';
+        articleForm.reset();
+      } catch (err) {
+        publishStatus.style.color = '#dc2626';
+        publishStatus.textContent = err.message;
+      } finally {
+        publishBtn.disabled = false;
+        publishBtn.textContent = 'Publish Article';
+      }
+    });
+  </script>
+</body>
+</html>
